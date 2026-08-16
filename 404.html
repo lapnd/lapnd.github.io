@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Trang đã chuyển nhà</title>
+    <style>
+      body {
+        margin: 0;
+        min-height: 100vh;
+        display: grid;
+        place-items: center;
+        padding: 1.5rem;
+        font: 17px/1.6 -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+        color: #3d3226;
+        background: #fdf8f0;
+      }
+      main {
+        max-width: 22rem;
+        text-align: center;
+      }
+      a {
+        color: #9a5b2c;
+      }
+    </style>
+  </head>
+  <body>
+    <main id="loi">
+      <p>📚 Không tìm thấy trang này.</p>
+      <p><a href="https://sach-cho-con.pages.dev/">Về Tủ sách nhỏ</a></p>
+    </main>
+
+    <script>
+      /* GitHub Pages trả file này cho MỌI đường dẫn không khớp, nên nó là chỗ
+         duy nhất bắt được các bookmark cũ trỏ sâu vào một cuốn sách cụ thể,
+         ví dụ /sach-cho-con/sach/tung-buoc-mot/. Cắt tiền tố cũ, ghép phần
+         còn lại vào tên miền mới.
+
+         Đích luôn được dựng từ một origin cố định — phần lấy từ URL chỉ được
+         dùng làm đường dẫn, nên không có đường nào bẻ lái sang tên miền khác. */
+      (function () {
+        var TIEN_TO = '/sach-cho-con/';
+        var duong = location.pathname;
+        if (duong + '/' === TIEN_TO) duong = TIEN_TO; /* thiếu dấu / ở cuối */
+        if (duong.indexOf(TIEN_TO) !== 0) return; /* không phải link tủ sách */
+
+        var dich = new URL(duong.slice(TIEN_TO.length), 'https://sach-cho-con.pages.dev/');
+        dich.search = location.search;
+        dich.hash = location.hash;
+
+        document.getElementById('loi').innerHTML = '<p>📚 Tủ sách đã chuyển sang địa chỉ mới.</p><p>Đang đưa bạn sang đó…</p>';
+        location.replace(dich.href);
+      })();
+    </script>
+  </body>
+</html>
